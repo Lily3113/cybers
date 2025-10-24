@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CyberShield Academy Design System - Cybersecurity Themed */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --cyber-deep-blue: 211 81% 11%;     /* #0D1B2A */
+    --cyber-bright-cyan: 195 100% 50%;  /* #00C2FF */
+    --cyber-success-green: 145 63% 49%; /* #2ECC71 */
+    --cyber-warning-orange: 35 84% 52%; /* #F39C12 */
+    --cyber-danger-red: 6 78% 57%;      /* #E74C3C */
+    --cyber-light-gray: 0 0% 96%;       /* #F4F4F4 */
+    
+    /* Theme Colors */
+    --background: var(--cyber-light-gray);
+    --foreground: var(--cyber-deep-blue);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--cyber-deep-blue);
+
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--cyber-deep-blue);
+
+    --primary: var(--cyber-deep-blue);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: var(--cyber-bright-cyan);
+    --secondary-foreground: var(--cyber-deep-blue);
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 220 14% 46%;
+
+    --accent: var(--cyber-bright-cyan);
+    --accent-foreground: var(--cyber-deep-blue);
+
+    --success: var(--cyber-success-green);
+    --success-foreground: 0 0% 100%;
+
+    --warning: var(--cyber-warning-orange);
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: var(--cyber-danger-red);
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: var(--cyber-bright-cyan);
+
+    --radius: 0.75rem;
+
+    /* Cyber Gradients */
+    --gradient-cyber-primary: linear-gradient(135deg, hsl(var(--cyber-deep-blue)), hsl(var(--cyber-bright-cyan)));
+    --gradient-cyber-secondary: linear-gradient(135deg, hsl(var(--cyber-bright-cyan)), hsl(var(--cyber-success-green)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--cyber-deep-blue)) 0%, hsl(211 65% 20%) 50%, hsl(var(--cyber-bright-cyan)) 100%);
+    
+    /* Cyber Shadows */
+    --shadow-cyber: 0 10px 30px -10px hsl(var(--cyber-bright-cyan) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--cyber-bright-cyan) / 0.2);
+    
+    /* Animations */
+    --transition-cyber: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: var(--cyber-deep-blue);
+    --foreground: 0 0% 98%;
+    --card: 211 65% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 211 65% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: var(--cyber-bright-cyan);
+    --primary-foreground: var(--cyber-deep-blue);
+    --secondary: 211 65% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 211 65% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: var(--cyber-bright-cyan);
+    --accent-foreground: var(--cyber-deep-blue);
+    --border: 211 65% 20%;
+    --input: 211 65% 20%;
+    --ring: var(--cyber-bright-cyan);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+
+  .cyber-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .cyber-gradient {
+    background: var(--gradient-cyber-primary);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .cyber-transition {
+    transition: var(--transition-cyber);
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-card border border-border rounded-lg p-6 shadow-lg hover:shadow-xl cyber-transition;
+  }
+
+  .cyber-badge {
+    @apply inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-medium;
+  }
+
+  .progress-bar {
+    @apply w-full bg-muted rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-accent to-success transition-all duration-500 ease-out;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
